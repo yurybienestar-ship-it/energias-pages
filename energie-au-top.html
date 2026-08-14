@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Énergie au top</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fafafa; color: #20216d; }
+        .page-wrapper { max-width: 900px; margin: 0 auto; }
+        .section-cover { background: linear-gradient(135deg, #cecfff 0%, #e8f0ff 100%); padding: 60px 40px; text-align: center; color: #20216d; }
+        .badge { display: inline-block; background-color: #cecfff; color: #20216d; padding: 10px 20px; border-radius: 25px; font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 30px; text-transform: uppercase; }
+        .cover-title { font-size: 56px; font-style: italic; font-weight: 700; margin-bottom: 10px; }
+        .cover-subtitle { font-size: 18px; color: #898bff; font-weight: 400; }
+        .section-energy { padding: 60px 40px; background-color: #fafafa; }
+        .section-label { font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #898bff; margin-bottom: 15px; text-transform: uppercase; }
+        .line-sep { width: 60px; height: 2px; background: linear-gradient(to right, #898bff, #cecfff); margin-bottom: 30px; }
+        .energy-phrase { font-size: 32px; font-weight: 700; color: #20216d; margin-bottom: 20px; line-height: 1.4; }
+        .energy-subtitle { font-size: 24px; font-style: italic; color: #20216d; margin-bottom: 25px; }
+        .energy-highlight { background-color: white; padding: 40px; border-left: 5px solid #898bff; margin-bottom: 40px; border-radius: 4px; box-shadow: 0 2px 8px rgba(137,139,255,0.1); }
+        .energy-text { font-size: 16px; line-height: 1.8; color: #20216d; }
+        .energy-text p { margin-bottom: 15px; }
+        .section-powers { padding: 60px 40px; background-color: white; }
+        .powers-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; margin-top: 30px; }
+        .power-card { background-color: #f0f2ff; padding: 30px; border-radius: 8px; border-top: 4px solid #898bff; }
+        .power-name { font-size: 16px; font-style: italic; color: #20216d; font-weight: 700; margin-bottom: 10px; }
+        .power-title { font-size: 18px; font-weight: 700; color: #20216d; margin-bottom: 15px; }
+        .power-description { font-size: 15px; line-height: 1.7; color: #20216d; }
+        .section-vigilance { padding: 60px 40px; background-color: #fafafa; }
+        .vigilance-list { margin-top: 30px; }
+        .vigilance-item { background-color: white; padding: 30px; margin-bottom: 20px; border-left: 4px solid #898bff; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .vigilance-title { font-size: 18px; font-weight: 700; color: #20216d; margin-bottom: 10px; }
+        .vigilance-text { font-size: 15px; line-height: 1.7; color: #20216d; }
+        .section-sport { padding: 60px 40px; background-color: white; }
+        .sport-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 30px; }
+        .sport-subsection { background-color: #f0f2ff; padding: 30px; border-radius: 8px; }
+        .sport-subsection.warning { background-color: #fff5f5; }
+        .sport-subsection.success { background-color: #f0fff4; }
+        .sport-subtitle { font-size: 16px; font-weight: 700; color: #20216d; margin-bottom: 15px; }
+        .sport-text { font-size: 15px; line-height: 1.8; color: #20216d; }
+        .section-advice { padding: 60px 40px; background-color: #fafafa; }
+        .advice-main { background-color: white; padding: 30px; border-left: 5px solid #898bff; margin-bottom: 40px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .advice-text { font-size: 15px; line-height: 1.8; color: #20216d; }
+        .advice-mission { background-color: #f0f2ff; padding: 30px; border-radius: 8px; border: 2px solid #cecfff; margin-bottom: 40px; }
+        .advice-mission-title { font-size: 14px; font-weight: 700; color: #20216d; margin-bottom: 15px; }
+        .advice-resources { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; }
+        .resource-card { background-color: white; padding: 30px; border-radius: 8px; border-left: 5px solid #898bff; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .resource-label { font-size: 14px; font-weight: 700; color: #20216d; margin-bottom: 10px; }
+        .resource-title { font-size: 16px; font-weight: 700; color: #898bff; margin-bottom: 10px; }
+        .resource-text { font-size: 15px; line-height: 1.7; color: #20216d; }
+        .section-quote { background: linear-gradient(135deg, #f0f2ff 0%, #fafafa 100%); padding: 60px 40px; text-align: center; }
+        .quote-icon { font-size: 48px; color: #898bff; margin-bottom: 20px; opacity: 0.5; }
+        .quote-text { font-size: 26px; font-style: italic; color: #20216d; margin-bottom: 15px; line-height: 1.8; }
+        .quote-author { font-size: 14px; font-weight: 600; color: #898bff; margin-bottom: 30px; }
+        .quote-reflection { font-size: 15px; line-height: 1.8; color: #20216d; max-width: 700px; margin: 0 auto; font-style: italic; }
+        .section-energias { background: linear-gradient(135deg, #20216d 0%, #2d2e7f 100%); padding: 60px 40px; color: white; text-align: center; }
+        .energias-label { font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #cecfff; margin-bottom: 15px; text-transform: uppercase; }
+        .energias-title { font-size: 48px; font-style: italic; font-weight: 700; margin-bottom: 20px; color: white; }
+        .energias-text { font-size: 16px; line-height: 1.8; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; color: #cecfff; }
+        .energias-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; }
+        .energias-item { font-size: 15px; line-height: 1.6; color: #cecfff; padding: 15px; background-color: rgba(206,207,255,0.1); border-radius: 4px; }
+        .energias-item:before { content: "✓"; color: #e8f17a; font-weight: bold; margin-right: 10px; }
+        .cta-button { display: inline-block; background-color: #cecfff; color: #20216d; padding: 15px 40px; border-radius: 25px; text-decoration: none; font-weight: 700; font-size: 16px; border: none; cursor: pointer; transition: transform 0.2s; }
+        .cta-button:hover { transform: scale(1.05); }
+        @media (max-width: 768px) { .powers-grid { grid-template-columns: 1fr; } .sport-grid { grid-template-columns: 1fr; } .advice-resources { grid-template-columns: 1fr; } .energias-grid { grid-template-columns: 1fr; } .cover-title { font-size: 36px; } }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <section class="section-cover">
+        <div class="badge">VITALITÉ & ÉQUILIBRE ÉNERGÉTIQUE</div>
+        <h1 class="cover-title">Énergie au top</h1>
+        <p class="cover-subtitle">par Yury · Bienestar</p>
+    </section>
+    <section class="section-energy">
+        <p class="section-label">Ton état d'énergie</p>
+        <div class="line-sep"></div>
+        <div class="energy-phrase">Tu es une force de la nature — et tu le sais !</div>
+        <div class="energy-highlight">
+            <h2 class="energy-subtitle">Tu rayonnes, et c'est réel !</h2>
+            <div class="energy-text">
+                <p>Tu fais partie des femmes qui ont trouvé un équilibre naturel entre action et repos, entre donner et recevoir. Ton énergie est stable, ta vitalité est présente et les gens autour de toi le ressentent. On dit souvent de toi que tu es ressource, inspirante, que ta présence fait du bien.</p>
+                <p>Ce que ton test révèle : tu gères tes émotions avec fluidité, tu sais t'auto-discipliner, tu entretiens des relations saines et tu maintiens une pratique sportive qui te ressource. C'est un vrai cadeau — et une responsabilité.</p>
+                <p>Atteindre et maintenir cet équilibre, c'est un chemin de tous les jours. Même les femmes les plus vitales ont leurs moments de doute, leurs creux silencieux. As-tu vraiment joué le jeu du test ? Si en relisant certaines questions tu te reconnais différemment, n'hésite pas à le refaire avec sincérité.</p>
+                <p>Et si cet équilibre est vraiment le tien : ton prochain défi, c'est de le préserver et d'en faire rayonner les autres.</p>
+            </div>
+        </div>
+    </section>
+    <section class="section-powers">
+        <p class="section-label">Tes 3 super-pouvoirs énergétiques</p>
+        <div class="line-sep"></div>
+        <div class="powers-grid">
+            <div class="power-card">
+                <div class="power-name">VibraAlta</div>
+                <div class="power-title">Ta capacité de récupération</div>
+                <div class="power-description">Là où d'autres mettent des jours à se remettre d'une semaine intense, toi tu rebondis naturellement. Ton corps et ton mental ont appris à se régénérer. C'est une force rare que beaucoup t'envient.</div>
+            </div>
+            <div class="power-card">
+                <div class="power-name">SentiSage</div>
+                <div class="power-title">Ton intelligence émotionnelle</div>
+                <div class="power-description">Tu ne subis pas tes émotions — tu les traverses. Tu sais identifier ce qui te perturbe, faire la part des choses et revenir à toi. Cette lucidité est ton ancre dans les tempêtes du quotidien.</div>
+            </div>
+            <div class="power-card">
+                <div class="power-name">BrillaDouce</div>
+                <div class="power-title">Ton effet miroir positif</div>
+                <div class="power-description">Les personnes qui t'entourent se sentent mieux après t'avoir vue. Tu es un régulateur d'énergie naturel. Ta sérénité est contagieuse — et c'est un cadeau précieux pour celles qui te côtoient.</div>
+            </div>
+        </div>
+    </section>
+    <section class="section-vigilance">
+        <p class="section-label">Vigilance — À surveiller</p>
+        <div class="line-sep"></div>
+        <div class="vigilance-list">
+            <div class="vigilance-item">
+                <div class="vigilance-title">1. Le masque du "tout va bien"</div>
+                <div class="vigilance-text">Les femmes à haute énergie ont parfois du mal à reconnaître leurs propres creux. Elles sourient, elles avancent — et un jour le corps dit stop. Apprends à repérer tes signaux faibles AVANT qu'ils deviennent des signaux d'alarme.</div>
+            </div>
+            <div class="vigilance-item">
+                <div class="vigilance-title">2. Le surinvestissement discret</div>
+                <div class="vigilance-text">Tu donnes naturellement aux autres. Mais si tu oublies de te recharger toi-même, même les meilleures batteries finissent par se vider. Donner sans recevoir crée un déséquilibre silencieux qui s'installe progressivement.</div>
+            </div>
+            <div class="vigilance-item">
+                <div class="vigilance-title">3. Les changements hormonaux</div>
+                <div class="vigilance-text">Ton cycle, la maternité, la ménopause — ce sont des étapes qui peuvent redistribuer les cartes de ton énergie sans crier gare. Rester à l'écoute de ton corps à chaque phase de vie est la clé.</div>
+            </div>
+        </div>
+    </section>
+    <section class="section-sport">
+        <p class="section-label">Ton profil sportif & la pratique adaptée</p>
+        <div class="line-sep"></div>
+        <div class="sport-grid">
+            <div class="sport-subsection">
+                <div class="sport-subtitle">💪 TON PROFIL</div>
+                <div class="sport-text">Tu es naturellement attirée par les pratiques intenses et stimulantes : running, cross-training, CrossFit, musculation, haltérophilie, tennis, escalade… Tu aimes te challenger, transpirer, te dépasser. C'est cohérent avec ton énergie débordante !</div>
+            </div>
+            <div class="sport-subsection warning">
+                <div class="sport-subtitle">⚠️ LE RISQUE</div>
+                <div class="sport-text">Un corps sollicité en haute intensité H24 ne peut jamais vraiment récupérer. Muscles, articulations et système hormonal finissent par s'épuiser silencieusement. Le sur-entraînement peut générer des blessures et un épuisement que tu ne vois pas venir.</div>
+            </div>
+            <div class="sport-subsection success">
+                <div class="sport-subtitle">✅ LA SOLUTION</div>
+                <div class="sport-text">Intègre des pratiques douces : yoga, stretching, marche consciente, mobilité. Ralentir parfois, c'est ce qui te permettra de performer plus longtemps, sans te blesser. Energias t'accompagne dans cet équilibre.</div>
+            </div>
+        </div>
+    </section>
+    <section class="section-advice">
+        <p class="section-label">Mes conseils mieux-être</p>
+        <div class="line-sep"></div>
+        <div class="advice-main">
+            <div class="advice-text">Ta vitalité est bien présente — mais est-elle vraiment inépuisable ? Tu as une capacité incroyable à récupérer, c'est un vrai don. Et justement, ce don peut parfois te jouer des tours : tu continues quand d'autres s'arrêtent, tu minimises ta fatigue, tu pousses encore. Apprends à lire les murmures de ton corps avant qu'il crie.</div>
+        </div>
+        <p class="section-label">✨ Ta mission mieux-être de la semaine</p>
+        <div class="advice-mission">
+            <div class="advice-mission-title">Cette semaine, repère un moment où tu t'es sentie un peu fatiguée, irritée ou en retrait — même fugacement.</div>
+            <div class="sport-text" style="margin-top: 15px;">Observe-le sans le juger. Cette énergie débordante peut parfois cacher un moment de doute que tu ne t'autorises pas. Note-le dans ton cahier du Mieux-être, et en face, écris : qu'est-ce qui t'a empêchée de t'écouter ce jour-là ?</div>
+        </div>
+        <p class="section-label">Mes ressources du mieux-être</p>
+        <div class="advice-resources">
+            <div class="resource-card">
+                <div class="resource-label">📖 LIVRE À LIRE</div>
+                <div class="resource-title">Se choisir</div>
+                <div class="resource-text">de Charles Pépin — Pour apprendre à faire de soi une priorité, même quand tout va bien.</div>
+            </div>
+            <div class="resource-card">
+                <div class="resource-label">🎵 MORCEAU À ÉCOUTER</div>
+                <div class="resource-title">Human</div>
+                <div class="resource-text">de Christina Perri — Parce que même les jours où tu n'es pas au top de ta forme, tu restes incroyable.</div>
+            </div>
+        </div>
+    </section>
+    <section class="section-quote">
+        <div class="quote-icon">"</div>
+        <div class="quote-text">La vie, c'est comme une bicyclette, il faut avancer pour ne pas perdre l'équilibre.</div>
+        <div class="quote-author">— Albert Einstein</div>
+        <div class="line-sep" style="margin: 30px auto;"></div>
+        <div class="quote-reflection">Toi qui rayonnes — l'équilibre ne signifie pas être au top en permanence. Il signifie savoir avancer même les jours sans énergie, accepter les creux comme les sommets, et continuer à pédaler avec douceur. C'est ça, le vrai équilibre féminin.</div>
+    </section>
+    <section class="section-energias">
+        <p class="energias-label">Découvre le programme</p>
+        <h2 class="energias-title">Energias</h2>
+        <div class="energias-text">
+            Energias te permet de pratiquer selon tes énergies et tes émotions en respectant ta santé féminine et ton bien-être global. Une pratique qui respecte davantage tes hormones et tes cycles féminins est une pratique efficiente, avec moins de risque de blessures.
+        </div>
+        <div class="energias-grid">
+            <div class="energias-item">Performer sans s'épuiser</div>
+            <div class="energias-item">Activités variées chaque semaine</div>
+            <div class="energias-item">Respecte ton énergie du moment</div>
+            <div class="energias-item">Option Maternité disponible</div>
+            <div class="energias-item">Bien-être global féminin</div>
+            <div class="energias-item">Sans épuisement ni effet yoyo</div>
+        </div>
+        <button class="cta-button">Découvrir Energias →</button>
+    </section>
+</div>
+</body>
+</html>
+           
+            
+          

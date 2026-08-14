@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Énergie HS</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fafafa; color: #20216d; }
+        .page-wrapper { max-width: 900px; margin: 0 auto; }
+        .section-cover { background: linear-gradient(135deg, #8b0000 0%, #6b0000 100%); padding: 60px 40px; text-align: center; color: white; }
+        .badge { display: inline-block; background-color: #8b0000; color: white; padding: 12px 24px; border-radius: 25px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 30px; text-transform: uppercase; border: 2px solid white; }
+        .cover-title { font-size: 56px; font-style: italic; font-weight: 700; margin-bottom: 10px; }
+        .cover-subtitle { font-size: 18px; color: rgba(255,255,255,0.95); }
+        .section-energy { padding: 60px 40px; background-color: #fafafa; }
+        .section-label { font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #8b0000; margin-bottom: 30px; text-transform: uppercase; }
+        .energy-highlight { background-color: white; padding: 40px; border-left: 5px solid #8b0000; margin-bottom: 40px; border-radius: 4px; box-shadow: 0 2px 8px rgba(139,0,0,0.1); }
+        .energy-phrase { font-size: 32px; font-weight: 700; color: #8b0000; margin-bottom: 20px; }
+        .energy-subtitle { font-size: 24px; font-style: italic; color: #20216d; margin-bottom: 25px; }
+        .energy-text { font-size: 16px; line-height: 1.8; color: #20216d; }
+        .energy-text p { margin-bottom: 15px; }
+        .section-powers { padding: 60px 40px; background-color: white; }
+        .powers-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; margin-top: 30px; }
+        .power-card { background-color: #fff0f0; padding: 30px; border-radius: 8px; border-top: 4px solid #8b0000; }
+        .power-title { font-size: 18px; font-weight: 700; color: #8b0000; margin-bottom: 15px; }
+        .power-description { font-size: 15px; line-height: 1.7; color: #20216d; }
+        .section-vigilance { padding: 60px 40px; background-color: #fafafa; }
+        .vigilance-list { margin-top: 30px; }
+        .vigilance-item { background-color: white; padding: 30px; margin-bottom: 20px; border-left: 4px solid #fff0f0; border-radius: 4px; }
+        .vigilance-title { font-size: 18px; font-weight: 700; color: #20216d; margin-bottom: 10px; }
+        .vigilance-text { font-size: 15px; line-height: 1.7; color: #20216d; }
+        .section-sport { padding: 60px 40px; background-color: white; }
+        .sport-subsection { margin-bottom: 40px; background-color: #f9fafb; padding: 30px; border-radius: 8px; border-left: 5px solid #8b0000; }
+        .sport-subtitle { font-size: 16px; font-weight: 700; color: #8b0000; margin-bottom: 15px; }
+        .sport-text { font-size: 15px; line-height: 1.8; color: #20216d; }
+        .section-advice { padding: 60px 40px; background-color: #fafafa; }
+        .advice-main { background-color: white; padding: 30px; border-left: 5px solid #8b0000; margin-bottom: 40px; border-radius: 4px; }
+        .advice-text { font-size: 15px; line-height: 1.8; color: #20216d; }
+        .advice-mission { background-color: #fff0f0; padding: 30px; border-radius: 8px; border: 2px solid #ffdbdb; margin-bottom: 40px; }
+        .advice-mission-title { font-size: 14px; font-weight: 700; color: #20216d; margin-bottom: 15px; }
+        .advice-ressource { background-color: white; padding: 25px; margin-bottom: 20px; border-left: 4px solid #fff0f0; border-radius: 4px; }
+        .ressource-label { font-size: 14px; font-weight: 700; color: #8b0000; }
+        .ressource-content { font-size: 15px; line-height: 1.7; color: #20216d; margin-top: 8px; }
+        .section-quote { background: linear-gradient(135deg, #fff0f0 0%, #fafafa 100%); padding: 60px 40px; text-align: center; }
+        .quote-text { font-size: 24px; font-style: italic; color: #20216d; margin-bottom: 15px; }
+        .quote-author { font-size: 14px; font-weight: 600; color: #8b0000; margin-bottom: 30px; }
+        .quote-reflection { font-size: 15px; line-height: 1.8; color: #20216d; max-width: 700px; margin: 0 auto; }
+        .section-story { padding: 60px 40px; background-color: white; }
+        .story-box { background-color: #fff0f0; padding: 40px; border-radius: 8px; border-left: 5px solid #8b0000; max-width: 800px; margin: 0 auto; }
+        .story-title { font-size: 18px; font-weight: 700; color: #20216d; margin-bottom: 20px; }
+        .story-text { font-size: 15px; line-height: 1.8; color: #20216d; }
+        .section-energias { background: linear-gradient(135deg, #20216d 0%, #2d2e7f 100%); padding: 60px 40px; color: white; }
+        .energias-label { font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #fafafa; margin-bottom: 30px; text-transform: uppercase; }
+        .energias-text { font-size: 16px; line-height: 1.8; margin-bottom: 30px; }
+        .energias-list { list-style: none; margin-bottom: 40px; }
+        .energias-list li { font-size: 15px; padding: 10px 0 10px 30px; border-bottom: 1px solid rgba(255,255,255,0.2); position: relative; }
+        .energias-list li:before { content: "✓"; position: absolute; left: 0; color: #fff0f0; font-weight: bold; }
+        .cta-button { display: inline-block; background-color: #e8c1c1; color: #20216d; padding: 15px 40px; border-radius: 25px; text-decoration: none; font-weight: 700; font-size: 16px; border: none; cursor: pointer; }
+        @media (max-width: 768px) { .powers-grid { grid-template-columns: 1fr; } .cover-title { font-size: 36px; } }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <section class="section-cover">
+        <div class="badge">BESOIN DE RECHARGER SES BATTERIES — URGENCE</div>
+        <h1 class="cover-title">Énergie HS</h1>
+        <p class="cover-subtitle">par Yury · Bienestar</p>
+    </section>
+    <section class="section-energy">
+        <p class="section-label">Ton état d'énergie</p>
+        <div class="energy-highlight">
+            <div class="energy-phrase">Énergie HS : ton corps a dit stop. Il est temps de l'écouter.</div>
+            <h2 class="energy-subtitle">Ton corps et ton esprit ont dit stop. Et c'est sérieux.</h2>
+            <div class="energy-text">
+                <p>Tu fais peu, tu reportes, tu annules. Pas par manque de volonté — mais parce que ton réservoir est vide. Plus que vide : à sec. Tu te sens frustrée car au fond de toi, tu aimerais bouger, avancer, être là. Mais ton corps dit non.</p>
+                <p>Ce que ton test révèle : une fatigue profonde — physique, émotionnelle, hormonale — qui s'est installée à force de te mettre en dernier, trop longtemps.</p>
+                <p>Ce n'est pas une faiblesse. C'est un appel urgent — pas demain, pas quand les enfants seront grands. Maintenant. Parce que si tu continues, les conséquences seront bien plus longues à réparer.</p>
+                <p>Tu mérites d'être soignée, accompagnée, et écoutée. Et ce chemin commence par quelque chose de très simple, de très doux — et de non négociable.</p>
+            </div>
+        </div>
+    </section>
+    <section class="section-powers">
+        <p class="section-label">Tes 3 super-pouvoirs énergétiques</p>
+        <div class="powers-grid">
+            <div class="power-card">
+                <div class="power-title">SentiProfunda — Ta profondeur</div>
+                <div class="power-description">Tu ne vis pas les choses en surface. Tu ressens intensément — et même si ça t'épuise parfois, cette sensibilité est un don rare.</div>
+            </div>
+            <div class="power-card">
+                <div class="power-title">RaízFuerte — Ta résilience cachée</div>
+                <div class="power-description">Tu es encore là, malgré tout. Tu continues, malgré la fatigue. C'est une forme de force que tu ne te reconnais pas — mais qui est bien réelle.</div>
+            </div>
+            <div class="power-card">
+                <div class="power-title">AmorPrimero — Ta capacité à aimer</div>
+                <div class="power-description">Tu te dépenses pour les autres parce que tu aimes profondément. Cette générosité, une fois redirigée vers toi, deviendra ta plus grande source de guérison.</div>
+            </div>
+        </div>
+    </section>
+    <section class="section-vigilance">
+        <p class="section-label">Vigilance — À surveiller</p>
+        <div class="vigilance-list">
+            <div class="vigilance-item">
+                <div class="vigilance-title">1. Le burn-out et l'arrêt maladie</div>
+                <div class="vigilance-text">Quand le corps est à ce niveau d'épuisement, l'arrêt peut s'imposer de lui-même. Ce que tu cherches à éviter est exactement ce vers quoi tu te diriges si tu ne t'écoutes pas maintenant.</div>
+            </div>
+            <div class="vigilance-item">
+                <div class="vigilance-title">2. Les blessures et l'abandon du sport</div>
+                <div class="vigilance-text">Forcer une pratique quand l'énergie est HS multiplie les risques de blessures. Une blessure, c'est un arrêt forcé encore plus long.</div>
+            </div>
+            <div class="vigilance-item">
+                <div class="vigilance-title">3. L'effondrement hormonal et ses conséquences</div>
+                <div class="vigilance-text">À ce stade, ton système hormonal est sous haute pression. Troubles du sommeil, prise de poids, douleurs chroniques : ces symptômes ne disparaissent pas seuls.</div>
+            </div>
+        </div>
+    </section>
+    <section class="section-sport">
+        <p class="section-label">Ton profil sportif & la pratique adaptée</p>
+        <div class="sport-subsection">
+            <div class="sport-subtitle">💪 TON PROFIL SPORTIF NATUREL</div>
+            <div class="sport-text">En ce moment, le sport est devenu une source de culpabilité. Tu n'as ni l'énergie ni l'envie. Ton corps ne refuse pas le mouvement par caprice — il te dit qu'il a besoin d'être soigné.</div>
+        </div>
+        <div class="sport-subsection">
+            <div class="sport-subtitle">⚠️ LE RISQUE À SURVEILLER</div>
+            <div class="sport-text">Forcer une pratique quand l'énergie est HS est l'une des erreurs les plus risquées. Blessures, effondrement immunitaire. Ton corps n'a plus les ressources pour absorber l'effort.</div>
+        </div>
+        <div class="sport-subsection">
+            <div class="sport-subtitle">✅ LA SOLUTION BIENESTAR</div>
+            <div class="sport-text">La solution n'est pas de "faire du sport". C'est de réintroduire le mouvement en douceur : 2 minutes depuis ton lit, 3 postures depuis ton canapé. Pas pour performer — pour renouer avec ton corps.</div>
+        </div>
+    </section>
+    <section class="section-advice">
+        <p class="section-label">Mon conseil</p>
+        <div class="advice-main">
+            <div class="advice-text">Je sais qu'en ce moment, même l'idée de "faire quelque chose" peut sembler épuisante. On ne va pas te demander de faire plus. <strong>Quelques minutes par jour, depuis ton canapé</strong> — c'est non négociable si tu veux retrouver une vitalité.</div>
+        </div>
+        <p class="section-label" style="margin-top: 40px;">✨ Ta mission mieux-être des 2 prochaines semaines</p>
+        <div class="advice-mission">
+            <div class="advice-mission-title">Crée ta bulle de Mieux-être quotidienne de 5 à 10 minutes.</div>
+            <div class="sport-text" style="margin-top: 15px;">Idéalement le matin et le soir. Choisis yoga, stretching, réveil corporel. Retrouve mes pratiques sur Instagram @yury_bienestar. <strong>Ces instants sont indispensables : c'est non négociable.</strong> Note ce que tu observes chaque jour.</div>
+        </div>
+        <div class="advice-ressource">
+            <div class="ressource-label">📖 LIVRE : Le Corps a ses raisons — de Thérèse Bertherat</div>
+            <div class="ressource-content">Pour se reconnecter à son corps avec douceur et bienveillance.</div>
+        </div>
+        <div class="advice-ressource">
+            <div class="ressource-label">🎵 MUSIQUE : Ho'oponopono Song — d'Aman, Hanayo & Susan Osborn</div>
+            <div class="ressource-content">Pour se réconcilier avec soi-même, en profondeur.</div>
+        </div>
+    </section>
+    <section class="section-quote">
+        <div class="quote-text">"Prendre soin de soi est un acte de survie."</div>
+        <div class="quote-author">— Audre Lorde</div>
+        <div class="quote-reflection">Tu t'oublies depuis si longtemps. Commence simplement : deux minutes de respiration consciente aujourd'hui. Juste pour toi. Juste parce que tu le mérites — et parce que ton corps ne peut plus attendre.</div>
+    </section>
+    <section class="section-story">
+        <p class="section-label">Holla c'est moi</p>
+        <div class="story-box">
+            <div class="story-title">Mon histoire</div>
+            <div class="story-text">Quand je suis partie vivre en Colombie avec mon fils en 2021, je devais me lever à 5h du matin. Pour éviter de démarrer dans le chaos, je me suis créé une routine de 2 minutes depuis mon lit. Aujourd'hui, elle dure 10 à 15 minutes. Mon fils la respecte car il sait que sans ça sa maman se transforme en sorcière !</div>
+        </div>
+    </section>
+    <section class="section-energias">
+        <div class="energias-content">
+            <p class="energias-label">Energias</p>
+            <div class="energias-text">Energias te permet de pratiquer selon tes énergies et tes émotions en respectant ta santé féminine.</div>
+            <ul class="energias-list">
+                <li>Performer sans s'épuiser</li>
+                <li>Activités variées chaque semaine</li>
+                <li>Respecte ton énergie du moment</li>
+                <li>Option Maternité disponible</li>
+                <li>Bien-être global féminin</li>
+                <li>Sans épuisement ni effet yoyo</li>
+            </ul>
+            <button class="cta-button">Découvrir Energias →</button>
+        </div>
+    </section>
+</div>
+</body>
+</html>
+           
+            
+          

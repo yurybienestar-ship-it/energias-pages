@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Énergie en forme</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fafafa; color: #20216d; }
+        .page-wrapper { max-width: 900px; margin: 0 auto; }
+        .section-cover { background: linear-gradient(135deg, #20216d 0%, #2d2e7f 100%); padding: 60px 40px; text-align: center; color: white; }
+        .badge { display: inline-block; background-color: #e8f17a; color: #20216d; padding: 10px 20px; border-radius: 25px; font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 30px; text-transform: uppercase; }
+        .cover-title { font-size: 56px; font-style: italic; font-weight: 700; margin-bottom: 10px; }
+        .cover-subtitle { font-size: 18px; color: #e8f17a; }
+        .section-energy { padding: 60px 40px; background-color: #fafafa; }
+        .section-label { font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #a07800; margin-bottom: 30px; text-transform: uppercase; }
+        .energy-highlight { background-color: white; padding: 40px; border-left: 5px solid #a07800; margin-bottom: 40px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .energy-phrase { font-size: 32px; font-weight: 700; color: #a07800; margin-bottom: 20px; }
+        .energy-subtitle { font-size: 24px; font-style: italic; color: #20216d; margin-bottom: 25px; }
+        .energy-text { font-size: 16px; line-height: 1.8; color: #20216d; }
+        .energy-text p { margin-bottom: 15px; }
+        .section-powers { padding: 60px 40px; background-color: white; }
+        .powers-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; margin-top: 30px; }
+        .power-card { background-color: #f0f3ff; padding: 30px; border-radius: 8px; border-top: 4px solid #a07800; }
+        .power-title { font-size: 18px; font-weight: 700; color: #a07800; margin-bottom: 15px; }
+        .power-description { font-size: 15px; line-height: 1.7; color: #20216d; }
+        .section-vigilance { padding: 60px 40px; background-color: #fafafa; }
+        .vigilance-list { margin-top: 30px; }
+        .vigilance-item { background-color: white; padding: 30px; margin-bottom: 20px; border-left: 4px solid #e8f17a; border-radius: 4px; }
+        .vigilance-title { font-size: 18px; font-weight: 700; color: #20216d; margin-bottom: 10px; }
+        .vigilance-text { font-size: 15px; line-height: 1.7; color: #20216d; }
+        .section-sport { padding: 60px 40px; background-color: white; }
+        .sport-subsection { margin-bottom: 40px; background-color: #f9fafb; padding: 30px; border-radius: 8px; border-left: 5px solid #a07800; }
+        .sport-subtitle { font-size: 16px; font-weight: 700; color: #a07800; margin-bottom: 15px; }
+        .sport-text { font-size: 15px; line-height: 1.8; color: #20216d; }
+        .section-advice { padding: 60px 40px; background-color: #fafafa; }
+        .advice-main { background-color: white; padding: 30px; border-left: 5px solid #a07800; margin-bottom: 40px; border-radius: 4px; }
+        .advice-text { font-size: 15px; line-height: 1.8; color: #20216d; }
+        .advice-mission { background-color: #f6ffca; padding: 30px; border-radius: 8px; border: 2px solid #e8f17a; margin-bottom: 40px; }
+        .advice-mission-title { font-size: 14px; font-weight: 700; color: #20216d; margin-bottom: 15px; }
+        .advice-ressource { background-color: white; padding: 25px; margin-bottom: 20px; border-left: 4px solid #e8f17a; border-radius: 4px; }
+        .ressource-label { font-size: 14px; font-weight: 700; color: #a07800; }
+        .ressource-content { font-size: 15px; line-height: 1.7; color: #20216d; margin-top: 8px; }
+        .section-quote { background: linear-gradient(135deg, #f6ffca 0%, #f9fafb 100%); padding: 60px 40px; text-align: center; }
+        .quote-text { font-size: 24px; font-style: italic; color: #20216d; margin-bottom: 15px; }
+        .quote-author { font-size: 14px; font-weight: 600; color: #a07800; margin-bottom: 30px; }
+        .quote-reflection { font-size: 15px; line-height: 1.8; color: #20216d; max-width: 700px; margin: 0 auto; }
+        .section-story { padding: 60px 40px; background-color: white; }
+        .story-box { background-color: #f6ffca; padding: 40px; border-radius: 8px; border-left: 5px solid #a07800; max-width: 800px; margin: 0 auto; }
+        .story-title { font-size: 18px; font-weight: 700; color: #20216d; margin-bottom: 20px; }
+        .story-text { font-size: 15px; line-height: 1.8; color: #20216d; }
+        .section-energias { background: linear-gradient(135deg, #20216d 0%, #2d2e7f 100%); padding: 60px 40px; color: white; }
+        .energias-label { font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #e8f17a; margin-bottom: 30px; text-transform: uppercase; }
+        .energias-text { font-size: 16px; line-height: 1.8; margin-bottom: 30px; }
+        .energias-list { list-style: none; margin-bottom: 40px; }
+        .energias-list li { font-size: 15px; padding: 10px 0 10px 30px; border-bottom: 1px solid rgba(255,255,255,0.2); position: relative; }
+        .energias-list li:before { content: "✓"; position: absolute; left: 0; color: #e8f17a; font-weight: bold; }
+        .cta-button { display: inline-block; background-color: #a07800; color: white; padding: 15px 40px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 16px; border: none; cursor: pointer; }
+        @media (max-width: 768px) { .powers-grid { grid-template-columns: 1fr; } .cover-title { font-size: 36px; } }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <section class="section-cover">
+        <div class="badge">BESOIN DE SE MAINTENIR AVEC BIENVEILLANCE</div>
+        <h1 class="cover-title">Énergie en forme</h1>
+        <p class="cover-subtitle">par Yury · Bienestar</p>
+    </section>
+    <section class="section-energy">
+        <p class="section-label">Ton état d'énergie</p>
+        <div class="energy-highlight">
+            <div class="energy-phrase">Tu rayonnes… mais pour combien de temps encore ?</div>
+            <h2 class="energy-subtitle">Ta vitalité est présente — pour combien de temps ?</h2>
+            <div class="energy-text">
+                <p>Tu as la joie de vivre. Tu aimes l'action, les projets, les moments de partage. Quand quelque chose t'enthousiasme, tu y vas à fond. Et c'est exactement ce qui te rend si lumineuse.</p>
+                <p>Ce que ton test révèle : ton énergie est bien là, mais elle fonctionne souvent en mode sur-régime. Tu donnes beaucoup, tu t'engages pleinement — et tu oublies parfois de recharger les batteries avant qu'elles ne flanchent.</p>
+                <p>Le risque pour toi n'est pas de manquer d'énergie — c'est de ne pas voir venir le moment où elle s'épuise. Car les femmes à haute énergie ont tendance à repousser leurs limites jusqu'au bout, puis à s'effondrer d'un coup, sans signe avant-coureur.</p>
+                <p>Ton enjeu : apprendre à écouter ton corps AVANT qu'il crie. Maintenir cette belle vitalité ne signifie pas en faire toujours plus — ça signifie faire juste ce qu'il faut, au bon moment, avec bienveillance envers toi-même.</p>
+            </div>
+        </div>
+    </section>
+    <section class="section-powers">
+        <p class="section-label">Tes 3 super-pouvoirs énergétiques</p>
+        <div class="powers-grid">
+            <div class="power-card">
+                <div class="power-title">VivaFuerza — Ta joie de vivre contagieuse</div>
+                <div class="power-description">Là où d'autres voient des obstacles, tu vois des opportunités. Ton enthousiasme naturel est un moteur puissant qui t'aide à avancer et à embarquer les autres avec toi. C'est une énergie rare.</div>
+            </div>
+            <div class="power-card">
+                <div class="power-title">AutoMotiva — Ta discipline naturelle</div>
+                <div class="power-description">Tu t'engages et tu tiens tes engagements. Tu n'as pas besoin d'être poussée — tu te motives seule. Cette capacité à t'auto-discipliner est un atout précieux que beaucoup de femmes cherchent à développer.</div>
+            </div>
+            <div class="power-card">
+                <div class="power-title">ConectaVida — Ta capacité à créer du lien</div>
+                <div class="power-description">Tu entretiens des relations saines et nourrissantes. Tu sais à la fois donner et recevoir, ce qui crée autour de toi un cercle d'énergie positive. Tes relations te ressourcent autant qu'elles te coûtent.</div>
+            </div>
+        </div>
+           
+            
+          
